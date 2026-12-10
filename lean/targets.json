@@ -24,6 +24,30 @@
           "value": "这一构造通过逐对配对解释第二类斯特林数交错卷积中的抵消。不动点逐一对应于各块大小均为奇数的集合划分。"
         }
       },
+      "review": {
+        "boundary_cases": "When m is zero the two sides have one object each, including the empty case. When r is zero and m is positive both sides are empty. When m is odd the odd-block type is empty and every signed object must be moved.",
+        "correspondence": {
+          "conclusion": "For every parameter pair there is an involution that reverses the sign of moved objects, fixes only positive objects, and admits the specified fixed-point bijection.",
+          "correspondence": "The finite partition subtypes and tagged dependent sum realize the manuscript sets. The sign in the integers and the equivalence of types preserve the cancellation and fixed-point counting argument.",
+          "definitions": "The manuscript identifies both Stirling factors as actual partition families, includes one independent binary marking of length m, and uses the sign of the summand index.",
+          "hypotheses": "All nonnegative m and r are included. The even block count is written n = 2r, and the standard empty partition convention is made explicit.",
+          "reviewer": "site-review-tXdygLMa0QckgzHwZ_NRLOxynlTmpCpU8fTb60aKJ6c",
+          "scope": "The formal claim includes the existence and laws of the involution requested in Question 9.5. Corollary 4.7 provides the counting identity and Question 9.4 is a separate fiber question.",
+          "source_statement": "Question 9.5 on printed and PDF page 21 asks for a sign-reversing involution proof of the identity in Corollary 4.7 on page 12."
+        },
+        "dependencies": "Target.lean imports Mathlib and builds the carrier, integer sign and fixed-point equivalence from the stated finite sets. Corollary 4.7 supplies mathematical context and is not an assumed Lean hypothesis.",
+        "domains": "The natural parameters, the tag k in Fin (m + 1), and finite ground sets identify all paper sizes. The label map i ↦ i+1 identifies the ground sets. Boolean functions encode all binary markings.",
+        "evidence": {
+          "audit_sha256": "a8eec26d313d57d56213c558fd5d2bcabff1565c629b10e7c8e28f0b2bc75eae",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bb44dc335dc406f0bdf6dd77b0a6ceb80ac4f4c3fc7ddf37fafb23c9fe1b09b9"
+        },
+        "nonvacuity": "At m equal to zero the singleton-block partition supplies a surviving object. The parameter pair m equal to one and r equal to one has objects of both signs and an empty odd-block side.",
+        "preparer": "site-publication-d937b8b869f45ad3736eac143850c0e9f2f7ad16",
+        "reviewer": "site-review-tXdygLMa0QckgzHwZ_NRLOxynlTmpCpU8fTb60aKJ6c",
+        "source_sha256": "020429e070b0bf418927cb522bd0f308b10ce5842bc1070ea3f58c2f844872a0",
+        "target_digest": "bcbbb585b8ab01cded4eff74a5c9e5cee32e508ddc3a9ef7e24bf258dde0e598"
+      },
       "source": {
         "authors": [
           "Richard Ehrenborg",
@@ -37,7 +61,7 @@
         "revision": "d937b8b869f45ad3736eac143850c0e9f2f7ad16",
         "sha256": "020429e070b0bf418927cb522bd0f308b10ce5842bc1070ea3f58c2f844872a0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bcbbb585b8ab01cded4eff74a5c9e5cee32e508ddc3a9ef7e24bf258dde0e598"
     }
   }
