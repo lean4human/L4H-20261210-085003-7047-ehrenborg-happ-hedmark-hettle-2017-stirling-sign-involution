@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-085003-7047-ehrenborg-happ-hedmark-hettle-2017-stirling-sign-involution",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal{P}_{q,b}$ be the set of partitions of $[q]$ into exactly $b$ blocks, and put $S(q,b)=|\\mathcal{P}_{q,b}|$. Let $T_{q,b}$ count the members of $\\mathcal{P}_{q,b}$ whose blocks all have odd size. Corollary 4.7 gives the identity\n$$\nT_{m+2r,2r}=2^m\\sum_{k=0}^m(-1)^k S(k+r,r)S(m-k+r,r).\n$$\n\nFor each pair of nonnegative integers $m,r$, give the following sign-reversing involution proof of the identity. Consider the signed set\n$$\nX_{m,r}=\\bigsqcup_{k=0}^{m}\n \\mathcal{P}_{k+r,r}\\times\\mathcal{P}_{m-k+r,r}\\times\\{0,1\\}^{m}.\n$$\nThe sign of an element in the summand indexed by $k$ is $(-1)^k$. Construct an involution on $X_{m,r}$ that reverses the sign of every element it moves. Show that every fixed point has sign $+1$, and give a bijection between the fixed points and the partitions of $[m+2r]$ into $2r$ odd-sized blocks.",
+          "title": "Ehrenborg–Happ–Hedmark–Hettle Question 9.5 on a sign-reversing involution",
+          "value": "This construction explains cancellation in the alternating Stirling convolution by pairing individual signed objects. The fixed points account for the partitions into odd blocks."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal{P}_{q,b}$ 为 $[q]$ 恰分成 $b$ 个块的所有集合划分组成的集合，记 $S(q,b)=|\\mathcal{P}_{q,b}|$。令 $T_{q,b}$ 为其中每个块的大小均为奇数的划分数。推论 4.7 给出恒等式\n$$\nT_{m+2r,2r}=2^m\\sum_{k=0}^m(-1)^k S(k+r,r)S(m-k+r,r).\n$$\n\n对每对非负整数 $m,r$，请用下面的反号对合证明这一恒等式。考虑带符号集合\n$$\nX_{m,r}=\\bigsqcup_{k=0}^{m}\n \\mathcal{P}_{k+r,r}\\times\\mathcal{P}_{m-k+r,r}\\times\\{0,1\\}^{m}.\n$$\n指标为 $k$ 的分支中，每个元素的符号为 $(-1)^k$。在 $X_{m,r}$ 上构造一个对合，使每个被移动元素的符号反转。证明所有不动点的符号均为 $+1$，并给出不动点与 $[m+2r]$ 恰分成 $2r$ 个奇数大小的块的集合划分之间的双射。",
+          "title": "Ehrenborg–Happ–Hedmark–Hettle 问题 9.5 的反号对合",
+          "value": "这一构造通过逐对配对解释第二类斯特林数交错卷积中的抵消。不动点逐一对应于各块大小均为奇数的集合划分。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Richard Ehrenborg",
+          "Alex Happ",
+          "Dustin Hedmark",
+          "Cyrus Hettle"
+        ],
+        "locator": "§9, Question 9.5, printed and PDF p. 21. The question says “Proposition 4.7”. The identity is Corollary 4.7 in §4, printed and PDF p. 12.",
+        "path": "README.md",
+        "prior_credit": "Ehrenborg, Happ, Hedmark and Hettle proved the counting identity in Corollary 4.7 by generating functions and by a box polynomial identity. They asked for a sign-reversing involution in Question 9.5. The TrureTuring dossier gives a written construction by moving cuts in restricted growth words, with fixed points corresponding to partitions into odd-sized blocks for all nonnegative m and r.",
+        "revision": "d937b8b869f45ad3736eac143850c0e9f2f7ad16",
+        "sha256": "020429e070b0bf418927cb522bd0f308b10ce5842bc1070ea3f58c2f844872a0"
+      },
+      "state": "preparing",
+      "target_digest": "bcbbb585b8ab01cded4eff74a5c9e5cee32e508ddc3a9ef7e24bf258dde0e598"
+    }
+  }
 }
