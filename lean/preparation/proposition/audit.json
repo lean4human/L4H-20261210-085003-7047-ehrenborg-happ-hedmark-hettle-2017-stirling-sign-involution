@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Over Fin 0 the empty collection yields zero blocks, and over a nonempty ground set zero blocks cannot cover it.",
+      "clause": "ordinary-partitions",
+      "conclusion": "The subtype is the family counted by the Stirling number of the second kind with the stated two arguments.",
+      "definitions": "Finpartition on the universal Fin n set consists of admissible blocks, with the subtype fixing their cardinality.",
+      "dependencies": "Mathlib provides Finpartition and Finset.univ. Incrementing Fin labels identifies them with one-based labels.",
+      "hypotheses": "A set partition uses pairwise disjoint, nonempty blocks covering its ground set, and the family is unordered.",
+      "nonvacuity": "The singleton-block partition inhabits the family when ground-set size and number of blocks coincide.",
+      "quantifiers": "Size and block count are natural parameters of the partition family, instantiated separately on each side.",
+      "scope_and_credit": "The ground-set notation appears in §3 and the partition model appears at the opening of §4 in the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty Fin type has an empty universal finset. Cover and nonempty blocks force the collection of blocks to be empty.",
+      "clause": "ground-set-and-empty-case",
+      "conclusion": "The definition uses the whole finite ground set and enforces exactly the required number of unordered blocks.",
+      "definitions": "The value of a Fin label plus one gives the actual paper label. A finset of blocks carries no order.",
+      "dependencies": "The empty partition convention follows from Mathlib Finpartition and needs only finite-set cardinality.",
+      "hypotheses": "The convention for positive q specifies the label set and the condition on q leaves the zero case well defined.",
+      "nonvacuity": "At q equal to b equal to zero the empty partition supplies an inhabitant and there is no nonempty block to choose.",
+      "quantifiers": "The ground-set convention covers every natural size appearing in the carriers, including size zero.",
+      "scope_and_credit": "The paper uses one-based labels. The frozen statement spells out the usual empty set and empty partition conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For odd m the total cannot be the sum of an even number of odd sizes. At r equal to zero only the empty ground set works.",
+      "clause": "odd-partitions",
+      "conclusion": "The subtype gives precisely the set counted by the specialized left side of Corollary 4.7.",
+      "definitions": "Odd applied to the cardinality of a member block implements the definition of an odd-sized block.",
+      "dependencies": "The subtype uses q95Partitions and natural cardinality. Relabeling preserves all the block cardinalities.",
+      "hypotheses": "The inner partition covers m plus twice r labels with exactly twice r blocks from the same partition family.",
+      "nonvacuity": "For m equal to zero the partition into singleton blocks exists at every r, including the empty partition.",
+      "quantifiers": "For each natural m and r the odd-cardinality predicate ranges over every block in the candidate partition.",
+      "scope_and_credit": "Proposition 4.3 introduces the odd-block count and Corollary 4.7 uses it at an even number of blocks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both parameters can be zero. Odd m also belongs to the domain and imposes the same conditional sign obligations.",
+      "clause": "parameters",
+      "conclusion": "The goal asks for an endomorphism for each parameter pair with the subsequent cancellation and fixed-point properties.",
+      "definitions": "The paper parameter n is twice r. Every even nonnegative number of blocks occurs in this parametrization.",
+      "dependencies": "The quantifiers refer only to the signed carrier built from finite partitions and a Boolean marking.",
+      "hypotheses": "The target assumes only m and r are natural numbers, matching the frozen specification including its zero cases.",
+      "nonvacuity": "Taking m equal to zero gives a nonempty signed carrier, and positive r with odd m can give a nonempty carrier with no survivors.",
+      "quantifiers": "The universal natural parameters precede the existential involution, so an involution may depend on the pair.",
+      "scope_and_credit": "The original authors ask for the proof in Question 9.5. The alternating identity and its even-block domain come from Corollary 4.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At either endpoint one of the two partitions is on r labels. At m equal to zero the bit function has empty domain.",
+      "clause": "signed-carrier",
+      "conclusion": "The component sizes follow the two Stirling factors in the same order, and the bit factor accounts for two to the power m.",
+      "definitions": "A dependent sum retains the tag, and each summand is the product of two actual partition types and all length m bit strings.",
+      "dependencies": "This carrier uses q95Partitions, Fin, the dependent sum, products and Boolean functions, all available from Mathlib.",
+      "hypotheses": "Fin bounds k by m, so the natural subtraction m minus k is exact throughout the displayed range.",
+      "nonvacuity": "For m equal to zero there is one tagged singleton-block pair with the unique empty marking. At r equal to zero and positive m there are no pairs.",
+      "quantifiers": "For each natural pair m and r the tag k takes exactly the m plus one values from zero through m.",
+      "scope_and_credit": "The tagged carrier implements the factors in the original Corollary 4.7 as signed combinatorial objects.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The k equal to zero summand has positive sign, including at m equal to zero and on the empty partition pair.",
+      "clause": "sign",
+      "conclusion": "The integer sign is positive one for an even tag and negative one for an odd tag, as in the alternating Stirling sum.",
+      "definitions": "Integer exponentiation uses negative one as the base and the natural value of the tag as the exponent.",
+      "dependencies": "The signed carrier and integer power are sufficient to define the sign used by both later pointwise conditions.",
+      "hypotheses": "A signed object already contains a tag k between zero and m. The sign is independent of its partition and marking values.",
+      "nonvacuity": "At m equal to one and r equal to one both possible tags have valid partition pairs and opposite signs.",
+      "quantifiers": "The sign is defined on every object for all m and r and reads the object’s own summand tag.",
+      "scope_and_credit": "The alternating factor in Corollary 4.7 determines this convention with the first partition indexed by k plus r.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton carrier forces its unique element to be fixed. The same law has its usual meaning for the empty carrier.",
+      "clause": "involution",
+      "conclusion": "The double-application law gives singleton or two-element orbits of the same map used in the sign clauses.",
+      "definitions": "Function.Involutive expresses involution as equality of the second iterate with the original element.",
+      "dependencies": "Function.Involutive is a pointwise property of the endomorphism in wishpool_target_prop.",
+      "hypotheses": "The source and target of the function coincide with the full tagged partition-pair type for the parameter pair.",
+      "nonvacuity": "At positive r and odd m the carrier can be inhabited and the required cancellation must account for its signed objects.",
+      "quantifiers": "For every m and r there is one chosen endomorphism whose double application fixes every input.",
+      "scope_and_credit": "Question 9.5 asks for an involution proof. The manuscript and the Lean target express the existence of this map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the singleton m equal to zero instances the movement premise has no witness. Both extreme tags remain eligible in general.",
+      "clause": "moved-points",
+      "conclusion": "On every two-element orbit the two signs sum to zero, giving the cancellation required by the paper question.",
+      "definitions": "Movement is inequality of the full tagged object. The opposite sign is its additive inverse in the integers.",
+      "dependencies": "This obligation uses the signed carrier, q95Sign and integer negation for the chosen involution.",
+      "hypotheses": "The condition is activated when the endomorphism changes the input. The involution law comes from the same conjunction.",
+      "nonvacuity": "At m equal to one and r equal to one both signs occur, and the odd-partition side is empty, so cancellation is substantive.",
+      "quantifiers": "The condition quantifies over every input to the same map, specialized to each natural parameter pair.",
+      "scope_and_credit": "The clause makes precise the sign-reversing requirement from Question 9.5 for moved elements of the counting model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique m equal to zero object has tag zero. With odd m the bijection to the empty odd-block type forces no fixed points.",
+      "clause": "positive-fixed-points",
+      "conclusion": "Each surviving point contributes positive one to the signed count, yielding the correct direction of the numerical equality.",
+      "definitions": "Fixedness is equality with the image under the same map. The numeral one has integer type in the sign equality.",
+      "dependencies": "The signed carrier and integer sign definition supply all objects in this pointwise condition.",
+      "hypotheses": "The premise identifies exactly the fixed subtype used by the subsequent equivalence in the target.",
+      "nonvacuity": "For m equal to zero the singleton-block partition exists and the required equivalence forces a positive fixed point.",
+      "quantifiers": "Every element fixed by the chosen involution must satisfy the sign condition at every parameter pair.",
+      "scope_and_credit": "Positivity is the surviving-sign convention needed to obtain the positive count on the left of Corollary 4.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both types are empty when m is odd or when r is zero and m is positive. At m equal to zero they each have one required element.",
+      "clause": "fixed-point-bijection",
+      "conclusion": "An Equiv includes both directions and inverse laws. Taking its symmetric equivalence gives the traversal described by the manuscript.",
+      "definitions": "The equivalence relates the odd-partition subtype to the subtype of signed objects equipped with their fixedness proof.",
+      "dependencies": "Mathlib supplies Equiv and the definitions identify the two finite carriers explicitly. No numerical identity is assumed.",
+      "hypotheses": "The same map from the involution and sign clauses defines the fixed subtype. The odd side has exactly twice r blocks.",
+      "nonvacuity": "At m equal to zero and positive r the singleton-block partition ensures the demanded equivalence has a genuine image.",
+      "quantifiers": "For every m and r an equivalence must exist for the fixed points of the particular chosen involution.",
+      "scope_and_credit": "Identification with the odd-block partitions answers Question 9.5. The related uniform-fiber request in Question 9.4 has its own scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bb44dc335dc406f0bdf6dd77b0a6ceb80ac4f4c3fc7ddf37fafb23c9fe1b09b9",
+  "repository": "lean4human/L4H-20261210-085003-7047-ehrenborg-happ-hedmark-hettle-2017-stirling-sign-involution",
+  "reviewer_operation": "site-review-tXdygLMa0QckgzHwZ_NRLOxynlTmpCpU8fTb60aKJ6c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 9.5 on page 21 refers to “Proposition 4.7”. The matching result is Corollary 4.7 on page 12, whose proof establishes the numerical convolution by algebraic methods. The manuscript and target encode the additional combinatorial request on actual signed partition pairs. They retain the full ranges, the two Stirling factors, the independent markings, the alternating sign, the involution and moved-point sign law, the positivity of every fixed point, and the equivalence with all odd-block partitions. The finite cardinalities recover the displayed identity by cancellation. The zero cases follow the empty-partition convention, and odd m forces an empty odd-block side. Question 9.4 asks separately for uniform fibers on a different partition space. The TrureTuring construction is credited as a later written solution.",
+  "source_digest": "020429e070b0bf418927cb522bd0f308b10ce5842bc1070ea3f58c2f844872a0",
+  "target_id": "proposition"
+}
