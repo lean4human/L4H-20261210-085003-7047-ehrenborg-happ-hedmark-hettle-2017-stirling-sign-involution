@@ -1,0 +1,132 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathcal{P}_{q,b}$ be the set of partitions of $[q]$ into exactly $b$ blocks, and put $S(q,b)=|\\mathcal{P}_{q,b}|$.",
+      "id": "ordinary-partitions",
+      "lean_fragment": "{p : Finpartition (Finset.univ : Finset (Fin n)) // p.parts.card = b}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $[q]=\\{1,\\ldots,q\\}$ for $q\\ge 1$ and $[0]=\\varnothing$. Blocks are nonempty and unordered. The empty set has one partition with zero blocks.",
+      "id": "ground-set-and-empty-case",
+      "lean_fragment": "def q95Partitions (n b : ℕ) : Type :=\n  {p : Finpartition (Finset.univ : Finset (Fin n)) // p.parts.card = b}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T_{q,b}$ count the members of $\\mathcal{P}_{q,b}$ whose blocks all have odd size.",
+      "id": "odd-partitions",
+      "lean_fragment": "def q95OddPartitions (m r : ℕ) : Type :=\n  {p : q95Partitions (m + 2 * r) (2 * r) //\n    ∀ block ∈ p.val.parts, Odd block.card}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each pair of nonnegative integers $m,r$, give the following sign-reversing involution proof of the identity.",
+      "id": "parameters",
+      "lean_fragment": "∀ m r : ℕ, ∃ involution : q95SignedPairs m r → q95SignedPairs m r,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consider the signed set\n$$\nX_{m,r}=\\bigsqcup_{k=0}^{m}\n \\mathcal{P}_{k+r,r}\\times\\mathcal{P}_{m-k+r,r}\\times\\{0,1\\}^{m}.\n$$",
+      "id": "signed-carrier",
+      "lean_fragment": "def q95SignedPairs (m r : ℕ) : Type :=\n  Σ k : Fin (m + 1),\n    q95Partitions (k.val + r) r × q95Partitions (m - k.val + r) r × (Fin m → Bool)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sign of an element in the summand indexed by $k$ is $(-1)^k$.",
+      "id": "sign",
+      "lean_fragment": "def q95Sign {m r : ℕ} (x : q95SignedPairs m r) : ℤ :=\n  (-1 : ℤ) ^ x.1.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Construct an involution on $X_{m,r}$ that reverses the sign of every element it moves.",
+      "id": "involution",
+      "lean_fragment": "Function.Involutive involution",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Construct an involution on $X_{m,r}$ that reverses the sign of every element it moves.",
+      "id": "moved-points",
+      "lean_fragment": "(∀ x, involution x ≠ x → q95Sign (involution x) = -(q95Sign x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that every fixed point has sign $+1$",
+      "id": "positive-fixed-points",
+      "lean_fragment": "(∀ x, involution x = x → q95Sign x = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "give a bijection between the fixed points and the partitions of $[m+2r]$ into $2r$ odd-sized blocks.",
+      "id": "fixed-point-bijection",
+      "lean_fragment": "Nonempty (q95OddPartitions m r ≃ {x : q95SignedPairs m r // involution x = x})",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d937b8b869f45ad3736eac143850c0e9f2f7ad16",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a sign-reversing involution on marked pairs of set partitions and a bijection between its positive fixed points and the odd-block partitions.",
+      "credit": "Richard Ehrenborg, Alex Happ, Dustin Hedmark and Cyrus Hettle proved Corollary 4.7 and posed Question 9.5 in arXiv:1708.09804v1. The pinned TrureTuring dossier supplies a later written construction.",
+      "motivation": "The alternating Stirling convolution suggests pairing signed objects individually to explain the cancellation combinatorially.",
+      "statement": "Let $\\mathcal{P}_{q,b}$ be the set of partitions of $[q]$ into exactly $b$ blocks, and put $S(q,b)=|\\mathcal{P}_{q,b}|$. Let $T_{q,b}$ count the members of $\\mathcal{P}_{q,b}$ whose blocks all have odd size. Corollary 4.7 gives the identity\n$$\nT_{m+2r,2r}=2^m\\sum_{k=0}^m(-1)^k S(k+r,r)S(m-k+r,r).\n$$\n\nFor each pair of nonnegative integers $m,r$, give the following sign-reversing involution proof of the identity. Consider the signed set\n$$\nX_{m,r}=\\bigsqcup_{k=0}^{m}\n \\mathcal{P}_{k+r,r}\\times\\mathcal{P}_{m-k+r,r}\\times\\{0,1\\}^{m}.\n$$\nThe sign of an element in the summand indexed by $k$ is $(-1)^k$. Construct an involution on $X_{m,r}$ that reverses the sign of every element it moves. Show that every fixed point has sign $+1$, and give a bijection between the fixed points and the partitions of $[m+2r]$ into $2r$ odd-sized blocks.",
+      "title": "Ehrenborg–Happ–Hedmark–Hettle Question 9.5 on a sign-reversing involution"
+    },
+    "zh": {
+      "contribution": "目标要求在带二进制标记的集合划分对上构造反号对合，并把所有带正号的不动点与每个块大小均为奇数的划分逐一对应。",
+      "credit": "Richard Ehrenborg、Alex Happ、Dustin Hedmark 和 Cyrus Hettle 在 arXiv:1708.09804v1 证明推论 4.7，并提出问题 9.5。TrureTuring 固定档案给出了后续书面构造。",
+      "motivation": "第二类斯特林数的交错卷积可由带符号对象之间的配对获得组合解释。",
+      "statement": "设 $\\mathcal{P}_{q,b}$ 为 $[q]$ 恰分成 $b$ 个块的所有集合划分组成的集合，记 $S(q,b)=|\\mathcal{P}_{q,b}|$。令 $T_{q,b}$ 为其中每个块的大小均为奇数的划分数。推论 4.7 给出恒等式\n$$\nT_{m+2r,2r}=2^m\\sum_{k=0}^m(-1)^k S(k+r,r)S(m-k+r,r).\n$$\n\n对每对非负整数 $m,r$，请用下面的反号对合证明这一恒等式。考虑带符号集合\n$$\nX_{m,r}=\\bigsqcup_{k=0}^{m}\n \\mathcal{P}_{k+r,r}\\times\\mathcal{P}_{m-k+r,r}\\times\\{0,1\\}^{m}.\n$$\n指标为 $k$ 的分支中，每个元素的符号为 $(-1)^k$。在 $X_{m,r}$ 上构造一个对合，使每个被移动元素的符号反转。证明所有不动点的符号均为 $+1$，并给出不动点与 $[m+2r]$ 恰分成 $2r$ 个奇数大小的块的集合划分之间的双射。",
+      "title": "Ehrenborg–Happ–Hedmark–Hettle 问题 9.5 的反号对合"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-085003-7047-ehrenborg-happ-hedmark-hettle-2017-stirling-sign-involution",
+  "review_scope": {
+    "boundary_cases": "When m is zero the two sides have one object each, including the empty case. When r is zero and m is positive both sides are empty. When m is odd the odd-block type is empty and every signed object must be moved.",
+    "correspondence": {
+      "conclusion": "For every parameter pair there is an involution that reverses the sign of moved objects, fixes only positive objects, and admits the specified fixed-point bijection.",
+      "correspondence": "The finite partition subtypes and tagged dependent sum realize the manuscript sets. The sign in the integers and the equivalence of types preserve the cancellation and fixed-point counting argument.",
+      "definitions": "The manuscript identifies both Stirling factors as actual partition families, includes one independent binary marking of length m, and uses the sign of the summand index.",
+      "hypotheses": "All nonnegative m and r are included. The even block count is written n = 2r, and the standard empty partition convention is made explicit.",
+      "reviewer": "site-review-tXdygLMa0QckgzHwZ_NRLOxynlTmpCpU8fTb60aKJ6c",
+      "scope": "The formal claim includes the existence and laws of the involution requested in Question 9.5. Corollary 4.7 provides the counting identity and Question 9.4 is a separate fiber question.",
+      "source_statement": "Question 9.5 on printed and PDF page 21 asks for a sign-reversing involution proof of the identity in Corollary 4.7 on page 12."
+    },
+    "dependencies": "Target.lean imports Mathlib and builds the carrier, integer sign and fixed-point equivalence from the stated finite sets. Corollary 4.7 supplies mathematical context and is not an assumed Lean hypothesis.",
+    "domains": "The natural parameters, the tag k in Fin (m + 1), and finite ground sets identify all paper sizes. The label map i ↦ i+1 identifies the ground sets. Boolean functions encode all binary markings.",
+    "nonvacuity": "At m equal to zero the singleton-block partition supplies a surviving object. The parameter pair m equal to one and r equal to one has objects of both signs and an empty odd-block side.",
+    "preparer": "site-publication-d937b8b869f45ad3736eac143850c0e9f2f7ad16",
+    "reviewer": "site-review-tXdygLMa0QckgzHwZ_NRLOxynlTmpCpU8fTb60aKJ6c",
+    "source_sha256": "020429e070b0bf418927cb522bd0f308b10ce5842bc1070ea3f58c2f844872a0",
+    "target_digest": "bcbbb585b8ab01cded4eff74a5c9e5cee32e508ddc3a9ef7e24bf258dde0e598"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Richard Ehrenborg",
+      "Alex Happ",
+      "Dustin Hedmark",
+      "Cyrus Hettle"
+    ],
+    "locator": "§9, Question 9.5, printed and PDF p. 21. The question says “Proposition 4.7”. The identity is Corollary 4.7 in §4, printed and PDF p. 12.",
+    "path": "README.md",
+    "prior_credit": "Ehrenborg, Happ, Hedmark and Hettle proved the counting identity in Corollary 4.7 by generating functions and by a box polynomial identity. They asked for a sign-reversing involution in Question 9.5. The TrureTuring dossier gives a written construction by moving cuts in restricted growth words, with fixed points corresponding to partitions into odd-sized blocks for all nonnegative m and r.",
+    "revision": "d937b8b869f45ad3736eac143850c0e9f2f7ad16",
+    "sha256": "020429e070b0bf418927cb522bd0f308b10ce5842bc1070ea3f58c2f844872a0"
+  },
+  "source_digest": "020429e070b0bf418927cb522bd0f308b10ce5842bc1070ea3f58c2f844872a0",
+  "sources": {
+    "README.md": {
+      "sha256": "020429e070b0bf418927cb522bd0f308b10ce5842bc1070ea3f58c2f844872a0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef q95Partitions (n b : ℕ) : Type :=\n  {p : Finpartition (Finset.univ : Finset (Fin n)) // p.parts.card = b}\n\ndef q95OddPartitions (m r : ℕ) : Type :=\n  {p : q95Partitions (m + 2 * r) (2 * r) //\n    ∀ block ∈ p.val.parts, Odd block.card}\n\ndef q95SignedPairs (m r : ℕ) : Type :=\n  Σ k : Fin (m + 1),\n    q95Partitions (k.val + r) r × q95Partitions (m - k.val + r) r × (Fin m → Bool)\n\ndef q95Sign {m r : ℕ} (x : q95SignedPairs m r) : ℤ :=\n  (-1 : ℤ) ^ x.1.val\n\ndef wishpool_target_prop : Prop :=\n  ∀ m r : ℕ, ∃ involution : q95SignedPairs m r → q95SignedPairs m r,\n    Function.Involutive involution ∧\n    (∀ x, involution x ≠ x → q95Sign (involution x) = -(q95Sign x)) ∧\n    (∀ x, involution x = x → q95Sign x = 1) ∧\n    Nonempty (q95OddPartitions m r ≃ {x : q95SignedPairs m r // involution x = x})\n",
+    "state": "preparing",
+    "target_digest": "bcbbb585b8ab01cded4eff74a5c9e5cee32e508ddc3a9ef7e24bf258dde0e598"
+  },
+  "target_id": "proposition"
+}
